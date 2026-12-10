@@ -46,8 +46,7 @@ Proberen: `.venv/bin/python abm_server.py` en open `http://PI-ADRES:8765` in je 
 ## Automatisch starten
 
 ```bash
-sed -i "s/PI_GEBRUIKER/$USER/" abm-overzicht.service
-sudo cp abm-overzicht.service /etc/systemd/system/
+sed "s/PI_GEBRUIKER/$USER/" abm-overzicht.service | sudo tee /etc/systemd/system/abm-overzicht.service >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now abm-overzicht
 sudo systemctl status abm-overzicht      # controleren
