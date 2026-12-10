@@ -45,8 +45,10 @@ Proberen: `.venv/bin/python abm_server.py` en open `http://PI-ADRES:8765` in je 
 
 ## Automatisch starten
 
+Draai dit in de map waar je de repo hebt gecloned; het pad wordt automatisch ingevuld.
+
 ```bash
-sed "s/PI_GEBRUIKER/$USER/" abm-overzicht.service | sudo tee /etc/systemd/system/abm-overzicht.service >/dev/null
+sed -e "s/PI_GEBRUIKER/$USER/" -e "s#/mnt/ssd/ABM#$PWD#g" abm-overzicht.service | sudo tee /etc/systemd/system/abm-overzicht.service >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now abm-overzicht
 sudo systemctl status abm-overzicht      # controleren
