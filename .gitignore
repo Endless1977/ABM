@@ -1,0 +1,9 @@
+# Geheimen en eigen gegevens: NOOIT op GitHub
+*.pem
+abm_config.json
+resellers.csv
+wapen.png
+cache/
+abm_export_*/
+.venv/
+__pycache__/

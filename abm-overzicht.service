@@ -1,0 +1,18 @@
+[Unit]
+Description=ABM Overzicht dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=PI_GEBRUIKER
+WorkingDirectory=/mnt/ssd/ABM
+ExecStart=/mnt/ssd/ABM/.venv/bin/python abm_server.py --port 8765
+Restart=on-failure
+RestartSec=10
+# extra afscherming
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
