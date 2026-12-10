@@ -184,53 +184,49 @@ def auto_refresh_loop(hours):
 # --------------------------------------------------------------------------- HTML-stukken
 
 STYLE = """<style>
-body{margin:0;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1218;color:#e6e9ef}
-.box{max-width:360px;margin:12vh auto;background:#171c25;border:1px solid #262d3a;border-radius:12px;padding:28px}
-h1{font-size:18px;margin:0 0 18px}input,button{width:100%;box-sizing:border-box;background:#0f1218;color:#e6e9ef;
-border:1px solid #262d3a;border-radius:8px;padding:10px;font:inherit;margin-bottom:12px}button{cursor:pointer;background:#1d4f8a;border-color:#1d4f8a}
+body{margin:0;font:16px Rajdhani,"Segoe UI",system-ui,sans-serif;color:#e8f1ff;background:radial-gradient(1000px 500px at 50% -100px,#0b3a78,transparent 60%),#040a17;min-height:100vh}
+.box{max-width:380px;margin:14vh auto;background:rgba(10,26,52,.85);border:1px solid rgba(80,170,255,.5);border-radius:14px;padding:30px;box-shadow:0 0 40px rgba(40,140,255,.3)}
+h1{font-size:26px;margin:0 0 20px;letter-spacing:.03em}input,button{width:100%;box-sizing:border-box;background:#0f1218;color:#e6e9ef;
+border:1px solid #262d3a;border-radius:8px;padding:10px;font:inherit;margin-bottom:12px}button{cursor:pointer;background:#0d3a73;border-color:#3aa0ff;font-weight:600}
 .err{color:#f2555a;margin-bottom:12px}.mut{color:#8c96a8}</style>"""
 
 LOGIN = """<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABM Overzicht - inloggen</title>""" + STYLE + """</head><body><form class="box" method="post" action="/login">
+<title>ABM Overzicht - inloggen</title><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">""" + STYLE + """</head><body><form class="box" method="post" action="/login">
 <h1>ABM Overzicht</h1>__ERR__<input type="password" name="pw" placeholder="Wachtwoord" autofocus autocomplete="current-password">
 <button>Inloggen</button></form></body></html>"""
 
-EMPTY = """<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABM Overzicht</title>""" + STYLE + """</head><body><div class="box"><h1>ABM Overzicht</h1>
-<p class="mut">Er zijn nog geen gegevens opgehaald. Klik rechtsonder op <b>Vernieuwen</b>.</p></div>__BAR__</body></html>"""
 
 BAR = r"""
-<div id="srvbar" style="position:fixed;right:16px;bottom:16px;background:#171c25;border:1px solid #262d3a;border-radius:10px;padding:10px 12px;display:flex;gap:8px;align-items:center;font:13px system-ui,sans-serif;color:#e6e9ef;z-index:10;box-shadow:0 6px 24px #0008;flex-wrap:wrap;max-width:calc(100vw - 32px)">
- <span id="srvst" style="color:#8c96a8;max-width:340px"></span>
- <label style="color:#8c96a8"><input type="checkbox" id="srvac" style="width:auto;min-width:0;margin:0 4px 0 0;padding:0">AppleCare</label>
- <button id="srvref" class="sb">Vernieuwen</button><button id="srvres" class="sb">Reseller-namen</button>
- <form method="post" action="/logout" style="margin:0"><button class="sb">Uitloggen</button></form>
-</div>
-<dialog id="resdlg" style="background:#171c25;color:#e6e9ef;border:1px solid #262d3a;border-radius:12px;padding:20px;max-width:560px;width:90vw">
- <h3 style="margin-top:0">Reseller-namen</h3><p style="color:#8c96a8;margin-top:0">De API geeft alleen nummers. Vul hier de namen in.</p>
- <div id="reslist" style="max-height:55vh;overflow:auto"></div>
- <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button id="rescancel" class="sb">Annuleren</button><button id="ressave" class="sb" style="background:#1d4f8a">Opslaan</button></div>
+<dialog id="setdlg" style="background:#071a36;color:#e8f1ff;border:1px solid rgba(80,170,255,.55);border-radius:14px;padding:22px;max-width:600px;width:92vw;box-shadow:0 0 40px rgba(40,140,255,.35);font:15px Rajdhani,'Segoe UI',sans-serif">
+ <h2 style="margin:0 0 4px;font-size:22px;letter-spacing:.03em">INSTELLINGEN</h2>
+ <label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="srvac" style="min-width:0;width:auto">AppleCare meenemen bij Vernieuwen (duurt langer)</label>
+ <h3 style="margin:16px 0 4px;font-size:17px">Reseller-namen</h3><p style="color:#8fa8c8;margin:0 0 8px">De API geeft alleen nummers. Vul hier de namen in.</p>
+ <div id="reslist" style="max-height:45vh;overflow:auto"></div>
+ <div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap">
+  <form method="post" action="/logout" style="margin:0"><button class="fb">Uitloggen</button></form>
+  <div style="display:flex;gap:10px"><button id="setcancel" class="fb">Annuleren</button><button id="setsave" class="fb" style="border-color:#3aa0ff;background:#0d3a73">Opslaan</button></div>
+ </div>
 </dialog>
-<style>.sb{background:#0f1218;color:#e6e9ef;border:1px solid #262d3a;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer;width:auto;margin:0}.sb:hover{border-color:#4ea1ff}
-#reslist input{background:#0f1218;color:#e6e9ef;border:1px solid #262d3a;border-radius:6px;padding:6px 8px;font:inherit;width:100%;box-sizing:border-box}
-#reslist td{padding:4px 6px;border-bottom:1px solid #262d3a}</style>
+<style>#setdlg::backdrop{background:rgba(2,8,20,.7)}#reslist input{width:100%;min-width:0}#reslist td{padding:5px 6px}</style>
 <script>
 (()=>{const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let wasRunning=false;
+document.querySelectorAll(".srv-only").forEach(e=>e.hidden=false);
+let wasRunning=false;const btn=$("hdrRefresh"),lbl=btn.querySelector("span");
+try{$("srvac").checked=localStorage.getItem("abm_ac")==="1"}catch(e){}
 async function api(u,o){const r=await fetch(u,Object.assign({headers:{"Content-Type":"application/json"},credentials:"same-origin"},o||{}));if(r.status===401){location.href="/";throw 0}return r.json()}
 async function poll(){try{const s=await api("/api/status");
- $("srvref").disabled=s.running;$("srvref").textContent=s.running?"Bezig...":"Vernieuwen";
- $("srvst").textContent=s.running?s.message:(s.lastError?"Fout: "+s.lastError:(s.lastOk?"Laatst vernieuwd: "+new Date(s.lastOk).toLocaleString("nl-NL"):""));
- $("srvst").style.color=s.lastError&&!s.running?"#f2555a":"#8c96a8";
+ btn.disabled=s.running;lbl.textContent=s.running?"Bezig...":"Vernieuwen";
+ if(s.running)abmStatus(true,s.message||"Synchroniseren...");else if(s.lastError)abmStatus(false,"Fout: "+s.lastError);
  if(wasRunning&&!s.running&&!s.lastError)location.reload();wasRunning=s.running;
  setTimeout(poll,s.running?1500:15000)}catch(e){setTimeout(poll,15000)}}
-$("srvref").onclick=async()=>{await api("/api/refresh",{method:"POST",body:JSON.stringify({applecare:$("srvac").checked})});wasRunning=true;poll()};
-$("srvres").onclick=async()=>{const l=await api("/api/sources");
- $("reslist").innerHTML=l.length?"<table style='width:100%;border-collapse:collapse'>"+l.map(x=>`<tr><td style="white-space:nowrap">${esc(x.id)}<br><small style="color:#8c96a8">${esc(x.type)} · ${x.count} app.</small></td><td><input data-id="${esc(x.id)}" value="${esc(x.name)}" placeholder="naam"></td></tr>`).join("")+"</table>":"<p>Nog geen gegevens.</p>";
- $("resdlg").showModal()};
-$("rescancel").onclick=()=>$("resdlg").close();
-$("ressave").onclick=async()=>{const m={};document.querySelectorAll("#reslist input").forEach(i=>m[i.dataset.id]=i.value);
- await api("/api/resellers",{method:"POST",body:JSON.stringify(m)});location.reload()};
+btn.onclick=async()=>{await api("/api/refresh",{method:"POST",body:JSON.stringify({applecare:$("srvac").checked})});wasRunning=true;poll()};
+$("hdrSettings").onclick=async()=>{const l=await api("/api/sources");
+ $("reslist").innerHTML=l.length?"<table style='width:100%;border-collapse:collapse'>"+l.map(x=>`<tr><td style="white-space:nowrap">${esc(x.id)}<br><small style="color:#8fa8c8">${esc(x.type)} · ${x.count} app.</small></td><td><input data-id="${esc(x.id)}" value="${esc(x.name)}" placeholder="naam"></td></tr>`).join("")+"</table>":"<p style='color:#8fa8c8'>Nog geen gegevens.</p>";
+ $("setdlg").showModal()};
+$("setcancel").onclick=()=>$("setdlg").close();
+$("setsave").onclick=async()=>{try{localStorage.setItem("abm_ac",$("srvac").checked?"1":"0")}catch(e){}
+ const m={};document.querySelectorAll("#reslist input").forEach(i=>m[i.dataset.id]=i.value);
+ if(Object.keys(m).length)await api("/api/resellers",{method:"POST",body:JSON.stringify(m)});location.reload()};
 poll();})();
 </script>"""
 
@@ -304,7 +300,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/":
             raw = enriched()
             if raw is None:
-                return self.send(200, EMPTY.replace("__BAR__", BAR))
+                raw = {"generated": "", "devices": [], "servers": [], "appleCareFetched": False}
             html = core.build_html(raw)
             return self.send(200, html.replace("</body>", BAR + "</body>", 1))
         if path == "/api/status":

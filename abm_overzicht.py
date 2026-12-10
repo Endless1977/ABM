@@ -427,102 +427,210 @@ HTML = r"""<!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABM Overzicht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1218;--panel:#171c25;--line:#262d3a;--txt:#e6e9ef;--mut:#8c96a8;--acc:#4ea1ff;--ok:#3ecf8e;--warn:#f5a524;--bad:#f2555a}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-header{display:flex;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid var(--line)}
-header img{height:46px}header h1{font-size:20px;margin:0}header .sub{color:var(--mut);font-size:12px}
-main{padding:20px 24px;max-width:1600px;margin:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer}
-.kpi:hover{border-color:var(--acc)}.kpi .v{font-size:26px;font-weight:650}.kpi .l{color:var(--mut);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin-bottom:20px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto}
-section h2{font-size:14px;margin:0 0 10px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--mut);font-weight:600;cursor:pointer;position:sticky;top:0;background:var(--panel)}
-tr.click{cursor:pointer}tr.click:hover td{background:#1e2531}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-.bar{height:6px;background:var(--line);border-radius:3px;min-width:80px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
-input,select,button{background:#0f1218;color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:inherit}
-input{min-width:260px}button{cursor:pointer}button:hover{border-color:var(--acc)}
-.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}
-.ASSIGNED{background:#123a2a;color:var(--ok)}.UNASSIGNED{background:#3a2c10;color:var(--warn)}.REL{background:#3a1416;color:var(--bad)}
-.count{color:var(--mut);margin-left:auto}#devwrap{max-height:70vh;overflow:auto}
-.demo{background:#3a2c10;color:var(--warn);padding:6px 24px;font-size:13px}
+:root{--bg:#040a17;--panel:rgba(10,26,52,.72);--line:rgba(64,160,255,.28);--glow:rgba(40,150,255,.35);--txt:#e8f1ff;--mut:#8fa8c8;
+--blue:#3aa0ff;--teal:#2fe0c5;--red:#ff4d5e;--org:#ffa526;--ok:#2ee07a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--txt);font:15px/1.4 Rajdhani,"Segoe UI",system-ui,sans-serif;letter-spacing:.01em;
+background:radial-gradient(1200px 500px at 50% -120px,#0b3a78 0%,transparent 60%),radial-gradient(900px 600px at 100% 100%,#0a2350 0%,transparent 60%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);z-index:0}
+.frame{position:relative;z-index:1;padding-bottom:58px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header{position:relative;display:flex;align-items:center;gap:20px;padding:18px 28px 20px;border-bottom:1px solid var(--line);overflow:hidden;
+background:linear-gradient(180deg,rgba(6,20,44,.9),rgba(4,12,28,.6))}
+header:before,header:after{content:"";position:absolute;bottom:-1px;height:3px;width:220px;background:linear-gradient(90deg,var(--org),transparent)}
+header:before{left:0}header:after{right:0;transform:scaleX(-1)}
+.brand{display:flex;align-items:center;gap:18px;z-index:2}
+.logo{display:grid;place-items:center;width:58px;height:58px;font-size:40px;color:#dfe9ff;border-right:1px solid var(--line);padding-right:16px}
+#wapen{height:58px}
+h1{font-size:34px;font-weight:700;margin:0;line-height:1;letter-spacing:.02em}
+.sub{color:#c9d8ee;font-size:16px;margin-top:6px}
+.globe{position:absolute;left:50%;top:-105px;width:300px;height:300px;transform:translateX(-50%);border-radius:50%;z-index:1;pointer-events:none;
+background:radial-gradient(circle at 50% 62%,#4fb2ff 0%,#1868c9 32%,#0a2f6a 58%,transparent 71%);box-shadow:0 0 90px 20px rgba(40,140,255,.35)}
+.globe:before,.globe:after{content:"";position:absolute;left:-90px;right:-90px;top:58%;height:70px;border:1.5px solid rgba(90,180,255,.5);border-radius:50%;transform:rotate(-6deg)}
+.globe:after{left:-140px;right:-140px;height:110px;top:52%;border-color:rgba(90,180,255,.22);transform:rotate(4deg)}
+.hbtns{margin-left:auto;display:flex;gap:12px;z-index:2;flex-wrap:wrap;justify-content:flex-end}
+.hb{display:flex;align-items:center;gap:10px;background:rgba(10,30,60,.85);color:var(--txt);border:1px solid rgba(80,170,255,.55);border-radius:9px;
+padding:10px 16px;font:600 16px Rajdhani,"Segoe UI",sans-serif;cursor:pointer;box-shadow:inset 0 0 14px rgba(40,140,255,.18),0 0 12px rgba(40,140,255,.15)}
+.hb svg{font-size:22px;color:var(--blue)}.hb:hover{border-color:var(--blue);box-shadow:inset 0 0 18px rgba(40,140,255,.35),0 0 18px rgba(40,140,255,.35)}
+.hb:disabled{opacity:.6;cursor:wait}
+main{padding:20px 22px;max-width:1700px;margin:auto}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.kpi{--c:var(--blue);display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:14px;cursor:pointer;position:relative;
+background:linear-gradient(135deg,rgba(14,36,70,.92),rgba(6,18,40,.92));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
+box-shadow:0 0 18px color-mix(in srgb,var(--c) 25%,transparent),inset 0 0 24px color-mix(in srgb,var(--c) 10%,transparent)}
+.kpi:hover{box-shadow:0 0 26px color-mix(in srgb,var(--c) 50%,transparent),inset 0 0 24px color-mix(in srgb,var(--c) 18%,transparent)}
+.kpi .ic{font-size:46px;color:var(--c);filter:drop-shadow(0 0 8px var(--c));position:relative}
+.kpi .ic:after{content:"";position:absolute;left:4px;right:4px;bottom:-8px;height:2px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.kpi .v{font-size:38px;font-weight:700;line-height:1}.kpi .l{color:#d3e0f3;font-size:15px;margin-top:4px}
+/* panels */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:20px;margin-bottom:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}.grid>*{min-width:0}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+box-shadow:0 0 22px rgba(20,110,230,.18),inset 0 0 30px rgba(20,110,230,.08);backdrop-filter:blur(4px)}
+.panel:before{content:"";position:absolute;top:-1px;left:16px;width:120px;height:3px;background:linear-gradient(90deg,var(--org),transparent);border-radius:2px}
+.panel:after{content:"";position:absolute;bottom:-1px;left:30%;right:30%;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.7}
+.ph{display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
+.ph svg.i{font-size:30px;color:var(--blue);filter:drop-shadow(0 0 6px var(--blue))}
+.ph h2{margin:0;font-size:20px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.ph .chev{margin-left:auto;font-size:22px;color:var(--blue);transition:transform .2s}
+.panel.collapsed .chev{transform:rotate(-90deg)}.panel.collapsed .pb{display:none}.panel.collapsed .ph{border-bottom:0}
+.pb{padding:4px 12px 12px;overflow:auto}.pb.scroll{max-height:380px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(64,160,255,.12);white-space:nowrap}
+th{color:#c4d6ee;font-weight:600;cursor:pointer;position:sticky;top:0;background:rgba(9,24,48,.98);z-index:1}
+tbody tr:nth-child(odd) td{background:rgba(255,255,255,.015)}
+tr.click{cursor:pointer}tr.click:hover td{background:rgba(58,160,255,.12)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.src{display:flex;align-items:center;gap:10px}.src svg{font-size:22px;color:#9cc8ff}
+.bar{height:7px;background:rgba(255,255,255,.08);border-radius:4px;min-width:120px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#16c96a,var(--ok));box-shadow:0 0 8px var(--ok);border-radius:4px}
+.empty{color:var(--mut);text-align:center;padding:22px;display:flex;gap:10px;justify-content:center;align-items:center}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px;align-items:center}
+input,select,.fb{background:rgba(4,14,32,.9);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:500 15px Rajdhani,"Segoe UI",sans-serif}
+input{min-width:280px}.fb{cursor:pointer}.fb:hover,input:focus,select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 10px var(--glow)}
+.pill{display:inline-block;padding:1px 10px;border-radius:10px;font-size:13px;font-weight:600}
+.ASSIGNED{background:rgba(46,224,122,.15);color:var(--ok);border:1px solid rgba(46,224,122,.4)}
+.UNASSIGNED{background:rgba(255,165,38,.12);color:var(--org);border:1px solid rgba(255,165,38,.4)}
+.REL{background:rgba(255,77,94,.12);color:var(--red);border:1px solid rgba(255,77,94,.4)}
+.count{color:var(--mut);margin-left:auto}
+/* footer */
+footer{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 28px;font-size:16px;
+background:linear-gradient(180deg,rgba(4,12,28,.85),rgba(3,9,20,.98));border-top:1px solid var(--line)}
+footer:before{content:"";position:absolute;top:-1px;right:0;width:260px;height:3px;background:linear-gradient(270deg,var(--org),transparent)}
+footer .pulse{font-size:30px;color:var(--blue)}.ok{color:var(--ok)}.bad{color:var(--red)}
+footer .sep{width:1px;height:18px;background:var(--line)}footer .fi{display:flex;align-items:center;gap:8px}
+footer .fi svg{font-size:22px}.eq{margin-left:auto;display:flex;gap:3px;align-items:flex-end;height:22px}
+.eq i{width:5px;background:var(--blue);box-shadow:0 0 6px var(--blue);border-radius:1px}
+.demo{position:relative;z-index:2;background:rgba(255,165,38,.15);color:var(--org);padding:5px 28px;font-size:14px;border-bottom:1px solid rgba(255,165,38,.3)}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px;gap:10px}.kpi .ic{font-size:30px}.kpi .v{font-size:28px}.kpi .l{font-size:13px}#ftUpd,footer .sep,.eq{display:none}footer{padding:8px 16px}header{padding:14px 16px}.logo{display:none!important}main{padding:14px 12px}.grid{grid-template-columns:1fr}.globe{display:none}h1{font-size:26px}.hb span{display:none}input{min-width:0;flex:1}}
 </style></head><body>
+<div class="frame">
 <div id="demo" class="demo" hidden>Demomodus: dit zijn verzonnen gegevens.</div>
-<header><img id="wapen" alt="" hidden><div><h1>Apple Business Manager – overzicht</h1><div class="sub" id="gen"></div></div></header>
+<header>
+ <div class="brand"><img id="wapen" alt="" hidden><span class="logo" id="logo"></span>
+  <div><h1>Apple Business Manager</h1><div class="sub" id="gen"></div></div></div>
+ <div class="globe"></div>
+ <div class="hbtns">
+  <button class="hb srv-only" id="hdrRefresh" hidden></button>
+  <button class="hb srv-only" id="hdrSettings" hidden></button>
+  <button class="hb" id="hdrReport"></button>
+ </div>
+</header>
 <main>
 <div class="kpis" id="kpis"></div>
 <div class="grid">
- <section><h2>Per inkoopbron (reseller)</h2><table id="tSrc"></table></section>
- <section><h2>Per MDM-server</h2><table id="tSrv"></table><h2 style="margin-top:16px">Per productfamilie</h2><table id="tFam"></table></section>
+ <div class="col">
+  <div class="panel" data-ic="cart" data-t="Per inkoopbron (reseller)"><div class="pb"><table id="tSrc"></table></div></div>
+  <div class="panel" data-ic="cart" data-t="Per bestelling"><div class="pb scroll"><table id="tOrd"></table></div></div>
+ </div>
+ <div class="col">
+  <div class="panel" data-ic="server" data-t="Per MDM-server"><div class="pb"><table id="tSrv"></table></div></div>
+  <div class="panel" data-ic="tablet" data-t="Per productfamilie"><div class="pb"><table id="tFam"></table></div></div>
+  <div class="panel" data-ic="phone" data-t="Per model"><div class="pb scroll"><table id="tMod"></table></div></div>
+ </div>
 </div>
-<div class="grid">
- <section><h2>Per bestelling</h2><div style="max-height:360px;overflow:auto"><table id="tOrd"></table></div></section>
- <section><h2>Per model</h2><div style="max-height:360px;overflow:auto"><table id="tMod"></table></div></section>
-</div>
-<section id="acSec" hidden><h2>AppleCare</h2><div id="ac"></div></section>
-<section style="margin-top:20px"><h2>Apparaten</h2>
+<div class="panel" id="acSec" data-ic="shield" data-t="AppleCare" hidden style="margin-bottom:20px"><div class="pb"><div id="ac" style="padding-top:12px"></div></div></div>
+<div class="panel" data-ic="list" data-t="Apparaten"><div class="pb">
  <div class="filters">
   <input id="q" placeholder="Zoek serienummer, model, order, IMEI…">
   <select id="fSrc"></select><select id="fStat"></select><select id="fFam"></select><select id="fSrv"></select>
-  <button id="reset">Wis filters</button><button id="exp">Exporteer selectie (CSV)</button>
+  <button class="fb" id="reset">Wis filters</button><button class="fb" id="exp">Exporteer selectie (CSV)</button>
   <span class="count" id="cnt"></span>
  </div>
- <div id="devwrap"><table id="tDev"></table></div>
-</section>
+ <div style="max-height:70vh;overflow:auto"><table id="tDev"></table></div>
+</div></div>
 </main>
+<footer>
+ <span class="pulse" id="ftPulse"></span>
+ <span class="fi" id="ftStat"></span><span class="sep"></span><span class="fi" id="ftUpd"></span>
+ <span class="eq"><i style="height:6px"></i><i style="height:11px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i></span>
+</footer>
+</div>
 <script>
 const D=__DATA__, W="__WAPEN__";
+const P={laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+users:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.6 2.7-5.6 6-5.6s6 2 6 5.6M15 14.6c3 0 6 1.4 6 5.4"/>',
+x:'<circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',
+warn:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/>',
+refresh:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.5 4v5h-5"/>',
+trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3.4 4M17 6h3a3 3 0 0 1-3.4 4M12 14v4M8 21h8M9.5 18h5"/>',
+cart:'<path d="M2.5 4h2.5l2.4 11h11.1L21 7.5H6"/><circle cx="9" cy="19.2" r="1.5"/><circle cx="17" cy="19.2" r="1.5"/>',
+server:'<rect x="4" y="3.5" width="16" height="7" rx="1.5"/><rect x="4" y="13.5" width="16" height="7" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 7h5M12 17h5"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+tablet:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M11 18.5h2"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+store:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9.5 20v-6h5v6"/>',
+box:'<path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/>',
+hand:'<path d="M3 12l4-3.5 3.5 2.2L15 8l6 4.5-6.5 5.5H9z"/><path d="M10.5 10.7l3 2.3"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.3 9.6"/>',
+db:'<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+pulse:'<path d="M2 13h5l2.5-6 4 11 2.5-5H22"/>',chev:'<path d="M6 9l6 6 6-6"/>'};
+const I=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||""}</svg>`;
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nl=n=>n.toLocaleString("nl-NL"), day=s=>(s||"").slice(0,10);
-if(W){$("wapen").src=W;$("wapen").hidden=false}
+const when=D.generated?new Date(D.generated).toLocaleString("nl-NL"):"";
+if(W){$("wapen").src=W;$("wapen").hidden=false;$("logo").hidden=true}else $("logo").innerHTML=I("laptop");
 if(D.demo)$("demo").hidden=false;
-$("gen").textContent="Gegevens opgehaald: "+new Date(D.generated).toLocaleString("nl-NL")+" · "+nl(D.devices.length)+" apparaten";
+$("gen").textContent=D.generated?`Gegevens opgehaald: ${when} · ${nl(D.devices.length)} apparaten`:"Nog geen gegevens opgehaald";
+$("hdrRefresh").innerHTML=I("refresh")+"<span>Vernieuwen</span>";$("hdrSettings").innerHTML=I("gear")+"<span>Instellingen</span>";$("hdrReport").innerHTML=I("chart")+"<span>Rapportage</span>";
+$("ftPulse").innerHTML=I("pulse");
+window.abmStatus=(ok,text)=>{$("ftStat").innerHTML=`<span class="${ok?"ok":"bad"}">${I(ok?"check":"x")}</span>${esc(text)}`};
+abmStatus(!!D.generated,D.generated?"Synchronisatie: OK":"Nog niet gesynchroniseerd");
+$("ftUpd").innerHTML=`<span style="color:#9cc8ff">${I("db")}</span>Laatste update: ${when||"–"}`;
+document.querySelectorAll(".panel").forEach(p=>{const h=document.createElement("div");h.className="ph";
+ h.innerHTML=I(p.dataset.ic)+`<h2>${esc(p.dataset.t)}</h2><span class="chev">${I("chev")}</span>`;h.onclick=()=>p.classList.toggle("collapsed");p.prepend(h)});
+
 const devs=D.devices, act=devs.filter(d=>!d.vrijgegeven);
 const isAss=d=>d.status==="ASSIGNED"&&!d.vrijgegeven;
-const state={q:"",bronNaam:"",status:"",productFamily:"",mdmServer:"",sort:"addedToOrgDateTime",dir:-1};
-
+const state={q:"",bronNaam:"",status:"",productFamily:"",mdmServer:"",ac:"",sort:"addedToOrgDateTime",dir:-1};
+const EMPTY=c=>`<tr><td colspan="${c}"><div class="empty">${I("db")}Geen gegevens beschikbaar</div></td></tr>`;
 function group(key){const m=new Map();for(const d of devs){const k=d[key]||"(geen)";if(!m.has(k))m.set(k,[]);m.get(k).push(d)}return m}
 function bar(a,t){const p=t?Math.round(a/t*100):0;return `<div class="bar" title="${p}% gekoppeld"><i style="width:${p}%"></i></div>`}
-function kpi(v,l,f){return `<div class="kpi" data-f='${JSON.stringify(f)}'><div class="v">${nl(v)}</div><div class="l">${l}</div></div>`}
+function kpi(v,l,f,ic,c){return `<div class="kpi" style="--c:var(--${c})" data-f='${JSON.stringify(f)}'><span class="ic">${I(ic)}</span><div><div class="v">${nl(v)}</div><div class="l">${l}</div></div></div>`}
+const srcIcon=t=>I(t==="Reseller"?"store":t==="Apple (direct)"?"box":"hand");
 
 function renderKpis(){
  const ass=act.filter(isAss).length, srcs=new Set(devs.filter(d=>d.bronType==="Reseller").map(d=>d.bronNaam)).size;
- $("kpis").innerHTML=kpi(devs.length,"Apparaten totaal",{})+kpi(ass,"Gekoppeld aan MDM",{status:"ASSIGNED"})+
-  kpi(act.length-ass,"Nog niet gekoppeld",{status:"UNASSIGNED"})+kpi(devs.length-act.length,"Vrijgegeven",{status:"REL"})+
-  kpi(srcs,"Resellers",{})+kpi(new Set(devs.map(d=>d.orderNumber).filter(Boolean)).size,"Bestellingen",{});
- document.querySelectorAll(".kpi").forEach(e=>e.onclick=()=>applyF(JSON.parse(e.dataset.f)));
+ $("kpis").innerHTML=kpi(devs.length,"Apparaten totaal",{},"laptop","blue")+kpi(ass,"Gekoppeld aan MDM",{status:"ASSIGNED"},"users","teal")+
+  kpi(act.length-ass,"Nog niet gekoppeld",{status:"UNASSIGNED"},"x","red")+kpi(devs.length-act.length,"Vrijgegeven",{status:"REL"},"warn","org")+
+  kpi(srcs,"Resellers",{},"refresh","blue")+kpi(new Set(devs.map(d=>d.orderNumber).filter(Boolean)).size,"Bestellingen",{},"trophy","org");
+ $("kpis").querySelectorAll(".kpi").forEach(e=>e.onclick=()=>applyF(JSON.parse(e.dataset.f)));
 }
 function renderSrc(){
- const rows=[...group("bronNaam")].map(([k,ds])=>{const a=ds.filter(d=>!d.vrijgegeven);return{k,t:ds[0].bronType,id:ds[0].purchaseSourceId,n:ds.length,ass:a.filter(isAss).length,un:a.filter(d=>!isAss(d)).length,rel:ds.length-a.length,o:new Set(ds.map(d=>d.orderNumber).filter(Boolean)).size,last:ds.map(d=>day(d.addedToOrgDateTime)).sort().pop()}}).sort((a,b)=>b.n-a.n);
- $("tSrc").innerHTML="<tr><th>Bron</th><th>Type</th><th>ID</th><th>Totaal</th><th>Gekoppeld</th><th>Niet</th><th>Vrijgeg.</th><th>Orders</th><th>Laatst toegevoegd</th><th></th></tr>"+
-  rows.map(r=>`<tr class="click" data-v="${esc(r.k)}"><td>${esc(r.k)}</td><td>${esc(r.t)}</td><td>${esc(r.id)}</td><td class="n">${nl(r.n)}</td><td class="n">${nl(r.ass)}</td><td class="n">${nl(r.un)}</td><td class="n">${nl(r.rel)}</td><td class="n">${nl(r.o)}</td><td>${r.last}</td><td>${bar(r.ass,r.n-r.rel)}</td></tr>`).join("");
+ const rows=[...group("bronNaam")].map(([k,ds])=>{const a=ds.filter(d=>!d.vrijgegeven);return{k,t:ds[0].bronType,id:ds[0].purchaseSourceId,n:ds.length,ass:a.filter(isAss).length,un:a.filter(d=>!isAss(d)).length,rel:ds.length-a.length,o:new Set(ds.map(d=>d.orderNumber).filter(Boolean)).size}}).sort((a,b)=>b.n-a.n);
+ $("tSrc").innerHTML="<thead><tr><th>Bron</th><th>ID</th><th class=n>Totaal</th><th class=n>Gekoppeld</th><th class=n>Niet</th><th class=n>Vrijgeg.</th></tr></thead><tbody>"+
+  (rows.length?rows.map(r=>`<tr class="click" data-v="${esc(r.k)}"><td><span class="src" title="${esc(r.t)}">${srcIcon(r.t)}${esc(r.k)}</span></td><td>${esc(r.id)}</td><td class="n">${nl(r.n)}</td><td class="n">${nl(r.ass)}</td><td class="n">${nl(r.un)}</td><td class="n">${nl(r.rel)}</td></tr>`).join(""):EMPTY(6))+"</tbody>";
  $("tSrc").querySelectorAll("tr.click").forEach(e=>e.onclick=()=>applyF({bronNaam:e.dataset.v}));
 }
 function simple(id,key,label){
  const rows=[...group(key)].map(([k,ds])=>({k,n:ds.length,ass:ds.filter(isAss).length})).sort((a,b)=>b.n-a.n);
- $(id).innerHTML=`<tr><th>${label}</th><th>Aantal</th><th>Gekoppeld</th><th></th></tr>`+rows.map(r=>`<tr class="click" data-v="${esc(r.k)}"><td>${esc(r.k)}</td><td class="n">${nl(r.n)}</td><td class="n">${nl(r.ass)}</td><td>${bar(r.ass,r.n)}</td></tr>`).join("");
+ $(id).innerHTML=`<thead><tr><th>${label}</th><th class=n>Aantal</th><th class=n>Gekoppeld</th><th></th></tr></thead><tbody>`+(rows.length?rows.map(r=>`<tr class="click" data-v="${esc(r.k)}"><td>${esc(r.k)}</td><td class="n">${nl(r.n)}</td><td class="n">${nl(r.ass)}</td><td style="width:40%">${bar(r.ass,r.n)}</td></tr>`).join(""):EMPTY(4))+"</tbody>";
  if(key!=="deviceModel")$(id).querySelectorAll("tr.click").forEach(e=>e.onclick=()=>applyF({[key]:e.dataset.v==="(geen)"?"":e.dataset.v}));
- else $(id).querySelectorAll("tr.click").forEach(e=>e.onclick=()=>{applyF({});$("q").value=e.dataset.v;state.q=e.dataset.v.toLowerCase();renderDev()});
+ else $(id).querySelectorAll("tr.click").forEach(e=>e.onclick=()=>search(e.dataset.v));
 }
 function renderOrd(){
  const rows=[...group("orderNumber")].map(([k,ds])=>({k,b:ds[0].bronNaam,d:day(ds[0].orderDateTime),n:ds.length,ass:ds.filter(isAss).length})).sort((a,b)=>b.d.localeCompare(a.d));
- $("tOrd").innerHTML="<tr><th>Order</th><th>Bron</th><th>Besteld</th><th>Aantal</th><th>Gekoppeld</th></tr>"+rows.map(r=>`<tr class="click" data-v="${esc(r.k)}"><td>${esc(r.k)}</td><td>${esc(r.b)}</td><td>${r.d}</td><td class="n">${r.n}</td><td class="n">${r.ass}</td></tr>`).join("");
- $("tOrd").querySelectorAll("tr.click").forEach(e=>e.onclick=()=>{applyF({});const v=e.dataset.v==="(geen)"?"":e.dataset.v;$("q").value=v;state.q=v.toLowerCase();renderDev()});
+ $("tOrd").innerHTML="<thead><tr><th>Order</th><th>Bron</th><th>Besteld</th><th class=n>Aantal</th><th class=n>Gekoppeld</th></tr></thead><tbody>"+(rows.length?rows.map(r=>`<tr class="click" data-v="${esc(r.k)}"><td>${esc(r.k)}</td><td>${esc(r.b)}</td><td>${r.d}</td><td class="n">${r.n}</td><td class="n">${r.ass}</td></tr>`).join(""):EMPTY(5))+"</tbody>";
+ $("tOrd").querySelectorAll("tr.click").forEach(e=>e.onclick=()=>search(e.dataset.v==="(geen)"?"":e.dataset.v));
 }
 function renderAC(){
- if(!D.appleCare)return;$("acSec").hidden=false;$("acSec").style.marginBottom="20px";
+ if(!D.appleCare)return;$("acSec").hidden=false;
  const now=new Date().toISOString().slice(0,10), soon=new Date(Date.now()+90*864e5).toISOString().slice(0,10);
  const w=act.filter(d=>d.appleCareTot), on=w.filter(d=>d.appleCareTot>=now), exp=on.filter(d=>d.appleCareTot<=soon);
- $("ac").innerHTML=`<div class="kpis" style="margin:0">${kpi(on.length,"Lopende dekking",{})}${kpi(exp.length,"Verloopt binnen 90 dagen",{})}${kpi(w.length-on.length,"Verlopen",{})}${kpi(act.length-w.length,"Geen AppleCare-gegevens",{})}</div>`;
- const ks=$("ac").querySelectorAll(".kpi");ks[1].onclick=()=>{applyF({});state.ac="soon";renderDev()};
+ $("ac").innerHTML=`<div class="kpis" style="margin:0">${kpi(on.length,"Lopende dekking",{},"shield","teal")}${kpi(exp.length,"Verloopt binnen 90 dagen",{},"warn","org")}${kpi(w.length-on.length,"Verlopen",{},"x","red")}${kpi(act.length-w.length,"Geen AppleCare-gegevens",{},"db","blue")}</div>`;
+ $("ac").querySelectorAll(".kpi")[1].onclick=()=>{applyF({});state.ac="soon";renderDev()};
 }
 function opts(sel,key,label){const vals=[...new Set(devs.map(d=>d[key]).filter(Boolean))].sort();$(sel).innerHTML=`<option value="">${label}: alle</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("")}
-function applyF(f){Object.assign(state,{q:"",bronNaam:"",status:"",productFamily:"",mdmServer:"",ac:""},f);$("q").value="";$("fSrc").value=state.bronNaam;$("fStat").value=state.status;$("fFam").value=state.productFamily;$("fSrv").value=state.mdmServer;renderDev();$("tDev").scrollIntoView({behavior:"smooth"})}
+function search(v){applyF({});$("q").value=v;state.q=v.toLowerCase();renderDev()}
+function applyF(f){Object.assign(state,{q:"",bronNaam:"",status:"",productFamily:"",mdmServer:"",ac:""},f);$("q").value="";$("fSrc").value=state.bronNaam;$("fStat").value=state.status;$("fFam").value=state.productFamily;$("fSrv").value=state.mdmServer;renderDev();$("tDev").closest(".panel").classList.remove("collapsed");$("tDev").scrollIntoView({behavior:"smooth"})}
 function filtered(){
  const now=new Date().toISOString().slice(0,10), soon=new Date(Date.now()+90*864e5).toISOString().slice(0,10);
  return devs.filter(d=>(!state.bronNaam||d.bronNaam===state.bronNaam)&&(!state.productFamily||d.productFamily===state.productFamily)&&(!state.mdmServer||d.mdmServer===state.mdmServer)&&
@@ -533,21 +641,22 @@ function filtered(){
 const cols=D.cols.filter(c=>D.appleCare||!c[0].startsWith("appleCare"));
 function renderDev(){
  const rows=filtered();$("cnt").textContent=nl(rows.length)+" van "+nl(devs.length);
- const head="<tr>"+cols.map(c=>`<th data-k="${c[0]}">${c[1]}${state.sort===c[0]?(state.dir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>";
+ const head="<thead><tr>"+cols.map(c=>`<th data-k="${c[0]}">${c[1]}${state.sort===c[0]?(state.dir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr></thead>";
  const body=rows.slice(0,2000).map(d=>"<tr>"+cols.map(([k])=>{let v=d[k];if(k==="status")return `<td><span class="pill ${d.vrijgegeven?"REL":v}">${d.vrijgegeven?"vrijgegeven":v==="ASSIGNED"?"gekoppeld":"niet gekoppeld"}</span></td>`;if(/DateTime$/.test(k))v=day(v);return `<td>${esc(v)}</td>`}).join("")+"</tr>").join("");
- $("tDev").innerHTML=head+body+(rows.length>2000?`<tr><td colspan="${cols.length}">… ${nl(rows.length-2000)} meer, verfijn je filter of exporteer.</td></tr>`:"");
+ $("tDev").innerHTML=head+"<tbody>"+(rows.length?body:EMPTY(cols.length))+(rows.length>2000?`<tr><td colspan="${cols.length}">… ${nl(rows.length-2000)} meer, verfijn je filter of exporteer.</td></tr>`:"")+"</tbody>";
  $("tDev").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;state.dir=state.sort===k?-state.dir:1;state.sort=k;renderDev()});
 }
-function exportCsv(){
- const rows=filtered(), q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+function exportCsv(all){
+ const rows=all?devs:filtered(), q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
  const csv="﻿"+[cols.map(c=>q(c[1])).join(";"),...rows.map(d=>cols.map(([k])=>q(d[k])).join(";"))].join("\r\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="abm_selectie.csv";a.click();
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=all?"abm_alle_apparaten.csv":"abm_selectie.csv";a.click();
 }
 opts("fSrc","bronNaam","Bron");opts("fFam","productFamily","Familie");opts("fSrv","mdmServer","MDM-server");
 $("fStat").innerHTML='<option value="">Status: alle</option><option value="ASSIGNED">Gekoppeld</option><option value="UNASSIGNED">Niet gekoppeld</option><option value="REL">Vrijgegeven</option>';
 $("fSrc").onchange=e=>{state.bronNaam=e.target.value;renderDev()};$("fFam").onchange=e=>{state.productFamily=e.target.value;renderDev()};
 $("fSrv").onchange=e=>{state.mdmServer=e.target.value;renderDev()};$("fStat").onchange=e=>{state.status=e.target.value;renderDev()};
-$("q").oninput=e=>{state.q=e.target.value.trim().toLowerCase();renderDev()};$("reset").onclick=()=>applyF({});$("exp").onclick=exportCsv;
+$("q").oninput=e=>{state.q=e.target.value.trim().toLowerCase();renderDev()};$("reset").onclick=()=>applyF({});
+$("exp").onclick=()=>exportCsv(false);$("hdrReport").onclick=()=>exportCsv(true);$("hdrReport").title="Alle apparaten exporteren als CSV";
 renderKpis();renderSrc();simple("tSrv","mdmServer","MDM-server");simple("tFam","productFamily","Familie");simple("tMod","deviceModel","Model");renderOrd();renderAC();renderDev();
 </script></body></html>"""
 
