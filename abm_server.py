@@ -31,6 +31,7 @@ import sys
 import threading
 import time
 import traceback
+from html import escape as html_escape
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -292,6 +293,30 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- routes
     def do_GET(self):
+        try:
+            self._get()
+        except Exception as e:
+            self.fail(e)
+
+    def do_POST(self):
+        try:
+            self._post()
+        except Exception as e:
+            self.fail(e)
+
+    def fail(self, e):
+        traceback.print_exc()
+        msg = f"{e.__class__.__name__}: {e}"
+        page = (LOGIN.replace("<input", "<input hidden").replace("<button>Inloggen</button>", "")
+                .replace("__ERR__", '<div class="err">Er ging iets mis bij het opbouwen van het dashboard:</div>'
+                         f'<pre style="white-space:pre-wrap;font-size:13px">{html_escape(msg)}</pre>'
+                         '<p class="mut">Meer details: journalctl -u abm-overzicht -n 50 --no-pager</p>'))
+        try:
+            self.send(500, page)
+        except Exception:
+            pass
+
+    def _get(self):
         path = self.path.split("?")[0]
         if not self.authed():
             if path.startswith("/api/"):
@@ -311,7 +336,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, "ok", "text/plain")
         self.send(404, "Niet gevonden", "text/plain")
 
-    def do_POST(self):
+    def _post(self):
         path = self.path.split("?")[0]
         if not self.same_origin():
             return self.send(403, "Verboden", "text/plain")
